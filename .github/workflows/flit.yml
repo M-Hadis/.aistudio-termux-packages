@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: Generate bootstrap from published packages, build packages, or run smoke test
+        description: Build and publish runtime packages first, then generate bootstrap, or run smoke test
         type: choice
         options: [bootstrap, packages, smoke]
-        default: bootstrap
+        default: packages
       packages:
         description: Space-separated packages (packages target only)
         type: string
@@ -66,7 +66,9 @@ jobs:
               --repository-layout flat
             mkdir -p output
             mv bootstrap-aarch64.zip output/bootstrap-aistudio-aarch64.zip
+            mkdir -p "$RUNNER_TEMP/apt-index"
             gh release download pool --pattern Packages --dir "$RUNNER_TEMP/apt-index"
+            test -s "$RUNNER_TEMP/apt-index/Packages" || { echo 'APT Packages index is missing; run target=packages first.' >&2; exit 1; }
             python3 scripts/flit/check-bootstrap.py output/bootstrap-aistudio-aarch64.zip "$RUNNER_TEMP/apt-index/Packages"
           else
             read -ra packages <<< "$BUILD_PACKAGES"
