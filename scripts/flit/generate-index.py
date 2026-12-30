@@ -22,9 +22,9 @@ def generate(directory):
     (root / 'Packages').write_bytes(data)
     (root / 'Packages.gz').write_bytes(gzip.compress(data, mtime=0))
     (root / 'Packages.xz').write_bytes(lzma.compress(data))
-    release = ['Origin: Flit', 'Label: Flit', 'Suite: stable',
+    release = ['Origin: AI Studio', 'Label: AI Studio', 'Suite: stable',
                'Date: ' + email.utils.formatdate(usegmt=True),
-               'Architectures: aarch64 all', 'Description: Flit aarch64 packages']
+               'Architectures: aarch64 all', 'Description: AI Studio aarch64 packages']
     for header, algorithm in [('MD5Sum', 'md5'), ('SHA256', 'sha256'), ('SHA512', 'sha512')]:
         release.append(header + ':')
         for name in ['Packages', 'Packages.gz', 'Packages.xz']:
