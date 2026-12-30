@@ -30,7 +30,7 @@ jobs:
         run: |
           bash -n scripts/build/termux_download.sh scripts/build/termux_source_mirrors.sh scripts/build-bootstraps.sh
           python3 -m unittest discover -s scripts/tests -p 'test_flit_*.py' -v
-          bash -c '. scripts/properties.sh; test "$TERMUX_APP__PACKAGE_NAME" = com.aistudio.mobile; test "$TERMUX__PREFIX" = /data/data/com.aistudio.mobile/files/usr; test "$TERMUX_REPO_APP__PACKAGE_NAME" = com.termux'
+          bash -c '. scripts/properties.sh; test "$TERMUX_APP__PACKAGE_NAME" = com.aistudio.mobile; test "$TERMUX_APP__NAMESPACE" = com.aistudio.mobile; test "$TERMUX__PREFIX" = /data/data/com.aistudio.mobile/files/usr; test "$TERMUX_REPO_APP__PACKAGE_NAME" = com.termux'
       - name: Build hello and dependencies from source (aarch64)
         run: ./scripts/run-docker.sh ./build-package.sh -a aarch64 hello
       - name: Verify package prefix
